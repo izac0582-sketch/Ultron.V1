@@ -6,7 +6,16 @@ android {
         applicationId 'com.nexora.ultron'
         minSdk 33
         targetSdk 34
-        versionCode 1
-        versionName '1.0'
+        versionCode 2
+        versionName '1.1'
+    }
+    sourceSets {
+        main {
+            if (file('src/src/main/AndroidManifest.xml').exists()) {
+                manifest.srcFile 'src/src/main/AndroidManifest.xml'
+            }
+            java.srcDirs += 'src/src/main/java'
+            assets.srcDirs += 'src/src/main/assets'
+        }
     }
 }
