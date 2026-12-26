@@ -1,0 +1,12 @@
+plugins { id 'com.android.application' version '8.7.3' }
+android {
+    namespace 'com.nexora.ultron'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'com.nexora.ultron'
+        minSdk 33
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+}
