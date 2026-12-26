@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:#04101c;color:#e4f6ff;font:16px sans-serif;display:flex;flex-direction:column;padding:10px}
+h1{margin:4px;text-align:center;letter-spacing:.3em;font-size:20px}
+#core{width:150px;height:150px;margin:8px auto;flex:none;border-radius:50%;border:3px dashed #5fe3ff;background:radial-gradient(#fff,#5fe3ff 20%,transparent 60%);animation:r 20s linear infinite}
+#core.on{animation-duration:2s;border-color:#ffc46b}@keyframes r{to{transform:rotate(360deg)}}
+#log{flex:1;overflow:auto;min-height:0}#log p{border-left:2px solid #5fe3ff;padding-left:8px}#log p.eu{border-color:#ffc46b}
+div.l{display:flex;gap:6px;margin-top:6px}
+input,button{background:none;color:inherit;border:1px solid #1c4560;border-radius:20px;padding:10px;font:inherit}
+input{flex:1;min-width:0}details input{width:100%;margin-top:6px}
+</style></head><body>
+<h1>ULTRON</h1><div id="core"></div>
+<div id="log"></div>
+<details><summary>Configurações</summary>
+<input id="groq" type="password" placeholder="Chave do Groq">
+<input id="modelo" placeholder="Modelo do Groq">
+<input id="eleven" type="password" placeholder="Chave do ElevenLabs">
+<input id="voz" placeholder="Voice ID">
+</details>
+<div class="l"><button onclick="App.listen()">Falar</button><input id="in" placeholder="Digite aqui"><button onclick="enviar($('in').value)">Enviar</button></div>
+<script>
+const $=i=>document.getElementById(i);
+const padrao={groq:'',modelo:'openai/gpt-oss-120b',eleven:'',voz:'u4nnk7CtuMd84PLhiRN9'};
+for(const k in padrao){$(k).value=localStorage.getItem(k)||padrao[k];$(k).oninput=()=>localStorage.setItem(k,$(k).value.trim())}
+const hist=[{role:'system',content:'Você é o Ultron, assistente no celular. Responda em português, curto, sem formatação. Você ainda não controla o celular.'}];
+function add(t,c){const p=document.createElement('p');p.textContent=t;p.className=c||'';$('log').append(p);$('log').scrollTop=1e9}
+function enviar(t){t=t.trim();if(!t)return;$('in').value='';add(t,'eu');
+if(!$('groq').value){add('Coloque a chave do Groq em Configurações.');return}
+hist.push({role:'user',content:t});$('core').className='on';
+App.ask($('groq').value.trim(),$('modelo').value.trim(),JSON.stringify([hist[0],...hist.slice(1).slice(-10)]))}
+function resposta(t){$('core').className='';hist.push({role:'assistant',content:t});add(t);App.speak($('eleven').value.trim(),$('voz').value.trim(),t)}
+function falha(t){$('core').className='';add(t)}
+function aviso(t){add(t)}
+add('Sistemas prontos.');
+</script></body></html>
